@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day-6- Markdown Previiiewer</title>
+     <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="wrapper">
+        <nav class="navbar">
+            <div class="brand">Markdown Previewer</div>
+            <div class="nav-links">
+                <button id="homeTab" class="nav-btn active" type="button">Home</button>
+                <button id="historyTab" class="nav-btn"type="button">History</button>
+                <button id="aboutTab" class="nav-btn" type="button">About</button>
+            </div>
+        </nav>
+
+
+        <main id="homeSection" class="container">
+            <h1>Markdown Previewer</h1>
+            <p class="subtitle">Write Markdown and inspect a live HTML preview locally.</p>
+            <lable for="mdInput" class="field-label">Markdown Input</lable>
+            <textarea
+            id="mdInput"
+            rows="9"
+            placeholder="# Hello&#10;Write **bold**, *italic*,`code`,or - list items... "></textarea>
+            <div class="buttons"></div>
+            <button  id="SaveSnapshotBtn" type="button"> save to History</button>
+            <button id="sampleBtn" class="secondary" type="button">Load Sample</button>
+            <button id="copyHtmlBtn" class="secondary"
+            type="button">Copy HTML</button>
+            <button id="resetBtn" class="danger" type="button">Reset</button>
+        </div>
+        <p class="status" id="statusMsg"></p>
+        <lable class="field-label">Live Preview</lable>
+        <div id="mdPreview" class="preview-box"></div>
+        </main>
+        <section id="historySection" class="container hidden">
+            <div class="history-header">
+            <div>
+                <h1>History</h1>
+                <p class="subtitle">Saved Markdown drafts in localStorage.</p>
+
+            </div>
+            <button id="clearHistoryBtn" class="danger" type="button">Clear All</button>    
+        
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+        </section>
+        <section id="aboutSection" class="container hidden">
+      <h1>About This Project</h1>
+      <p class="subtitle">Day 06 of the 30-Day Coding Challenge.</p>
+      <p class="about-text">
+        A vanilla HTML, CSS, and JavaScript Markdown editor with live rendering,
+        draft auto-save, and localStorage history.
+      </p>
+      <ul class="about-list">
+        <li>Supports headings, bold, italic, inline code, code blocks, links, and lists</li>
+        <li>Escapes raw HTML tags before rendering to reduce XSS risk</li>
+        <li>Auto-saves current draft and stores snapshots in History</li>
+      </ul>
+    </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
